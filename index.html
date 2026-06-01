@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I'm sorry 🌹</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff9fb;
+      font-family: 'Lato', sans-serif;
+      overflow: hidden;
+    }
+
+    .page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 2rem;
+      position: relative;
+    }
+
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .petal {
+      position: absolute;
+      opacity: 0;
+      animation: fall linear infinite;
+      user-select: none;
+    }
+
+    @keyframes fall {
+      0%   { transform: translateY(-40px) rotate(0deg); opacity: 0.75; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .main-text {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 30px;
+      font-weight: 400;
+      font-style: italic;
+      color: #2c1a22;
+      line-height: 1.5;
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .main-text span {
+      color: #c2547a;
+    }
+
+    .excuse-box {
+      background: #ffffff;
+      border: 1px solid #f0c4d4;
+      border-radius: 16px;
+      padding: 1.25rem 1.75rem;
+      max-width: 420px;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 2px 16px rgba(194, 84, 122, 0.07);
+    }
+
+    .excuse-text {
+      font-size: 17px;
+      font-weight: 300;
+      color: #7a4a5e;
+      font-style: italic;
+      line-height: 1.55;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .excuse-text.visible {
+      opacity: 1;
+    }
+
+    .btn-excuse {
+      font-family: 'Lato', sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      color: #c2547a;
+      background: transparent;
+      border: 1.5px solid #c2547a;
+      border-radius: 999px;
+      padding: 12px 36px;
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+      transition: all 0.22s ease;
+    }
+
+    .btn-excuse:hover {
+      background: #c2547a;
+      color: #fff;
+      transform: scale(1.04);
+    }
+
+    .btn-excuse:active {
+      transform: scale(0.97);
+    }
+
+    .counter {
+      font-size: 12px;
+      color: #bda0ab;
+      margin-top: 1.25rem;
+      letter-spacing: 0.06em;
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="petals" id="petals"></div>
+
+  <div class="page">
+    <p class="main-text">
+      I'm sorry for what I said<br>when I was <span>horny</span> 🌹
+    </p>
+
+    <div class="excuse-box">
+      <p class="excuse-text visible" id="excuseText">press the button to find out why...</p>
+    </div>
+
+    <button class="btn-excuse" onclick="getExcuse()">click for an excuse</button>
+    <p class="counter" id="counter"></p>
+  </div>
+
+  <script>
+    const excuses = [
+      "I just was so enraptured by your booty 🍑",
+      "I really can't help myself when you're this adorable",
+      "I just love being next to you so much my brain short-circuits",
+      "Your laugh literally makes me lose all self-control 😊",
+      "I was thinking about how cute you are and it just... happened",
+      "You're just too irresistibly soft and warm, it's unfair",
+      "I can't think straight when you smell that good",
+      "Honestly? Your eyes are a hazard to my impulse control",
+      "I get feral when you wear that outfit, it's science",
+      "Your smile should come with a warning label 💌",
+      "I was overcome by how much I adore literally every inch of you",
+      "You were doing that cute thing with your hair again and I lost it",
+      "I'm physically incapable of staying composed around you",
+      "You just looked so soft and huggable and one thing led to another",
+      "I was reminded of how lucky I am to have you and it overwhelmed me",
+      "Your voice does something very specific to my brain cells 🧠💥",
+      "I get dizzy when you're this close and my filter goes offline",
+      "You were just glowing and I completely lost my train of thought",
+      "I'm deeply, helplessly, embarrassingly in love with you",
+      "You sat next to me and smelled like heaven and I panicked",
+      "I was daydreaming about cuddling you and got carried away",
+      "You're literally the prettiest person I've ever seen, it's a lot",
+      "My heart does a little flop every time you look at me and I got flustered",
+      "I love you so much it sometimes comes out sideways 💗",
+      "You just gave me that look and my entire braincell evaporated",
+      "I was thinking about how soft your hands are and I spiraled",
+      "You're dangerously cute and I am only human",
+      "I just get so warm when you're around and it messes me up",
+      "I was remembering our first kiss and got completely distracted 🌸",
+      "I can't control myself when you're being this ridiculously lovable"
+    ];
+
+    const emojis = ["🌸", "🌹", "💗", "🌷", "✨", "💕", "🫧", "🩷"];
+    let lastIndex = -1;
+    let clickCount = 0;
+
+    function spawnPetals() {
+      const container = document.getElementById("petals");
+      container.innerHTML = "";
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        p.style.left = Math.random() * 100 + "%";
+        p.style.fontSize = (14 + Math.random() * 14) + "px";
+        p.style.animationDuration = (4 + Math.random() * 4) + "s";
+        p.style.animationDelay = (Math.random() * 2) + "s";
+        container.appendChild(p);
+      }
+      setTimeout(() => { container.innerHTML = ""; }, 8000);
+    }
+
+    function getExcuse() {
+      let idx;
+      do { idx = Math.floor(Math.random() * excuses.length); }
+      while (idx === lastIndex);
+      lastIndex = idx;
+      clickCount++;
+
+      const textEl = document.getElementById("excuseText");
+      const counter = document.getElementById("counter");
+
+      textEl.classList.remove("visible");
+      setTimeout(() => {
+        textEl.textContent = excuses[idx];
+        textEl.classList.add("visible");
+      }, 220);
+
+      counter.textContent = clickCount === 1 ? "1 excuse given" : clickCount + " excuses given";
+      spawnPetals();
+    }
+  </script>
+
+</body>
+</html>
